@@ -95,3 +95,84 @@ f3 (C' l) = l
 that means, if you find a literal as a terminal signature, it is able to return a literal. 
 Tree is traversed by post-order manner, and leaf node will concatenate each child node which had been assembled.
  
+
+## Code for BNF -> data generation 
+
+Type of function should be ```Parser ByteString``` as 
+The aim of these parser is emitting codes on a file.
+
+```
+
+# term (non-terminal signature)
+
+term :: Parser ByteString
+term = between a anyLetters c 
+  where a = char "<"  
+        c = char ">"
+
+# literal (to set algebraic data type, all of literal should be converted to Bs)
+
+literal :: Parser ByteString
+literal = 
+   (between a anyLetters b) >== (\x -> r' "Bs")
+   where a = char "\""
+         b = char "\""
+
+# expression
+
+expr :: Parser ByteString
+expr a = term | literal
+
+rule :: Parser ByteString
+rule = 
+  term >== 
+  (\x1 ->
+    (string "::=") **> many1 expr >==
+         (\x3 -> r' ("data " +++ x1 +++ (list2str x3) +++ "\n") )
+    )
+  )
+
+list2str [Bs] -> "Bs"
+list2str []    = ""
+list2str (h:t) = list2str t
+
+
+```
+
+Parser "rule" should be applied line by line or texts which was truncated by "\n".
+
+
+## Code for BNF -> Parser generation
+
+# term (non-terminal signature)
+
+term :: Parser ByteString
+term = 
+  (between a anyLetters c) >== 
+  (\x -> (r' ("string " +++ x +++ " >== (\_ -> " +++ " +++ "r' " +++ x +++ ")" ) )
+  where a = char "<"  
+        c = char ">"
+
+# literal (to set algebraic data type, all of literal should be converted to Bs)
+
+literal :: Parser ByteString
+literal = 
+   (between a anyLetters b) >== (\x -> r' "Bs")
+   where a = char "\""
+         b = char "\""
+
+rule :: Parser A
+rule = 
+  term >== 
+  (\x1 ->
+    (string "::=") **> many1 expr >==
+         (\x3 -> r' ("f1 :: Parser " +++ x1 +++ "\n" +++ 
+                     "f1 " +++ "a" +++ ""  (list2str x3) +++ "\n")
+          )
+    )
+  )
+
+types & 
+
+## Code for BNF -> Code(ByteString) generation
+
