@@ -28,7 +28,7 @@ it consists of two parts,
 1. data generation 
 2. function generation
 
-1. data generation
+#### data generation
 Basically, all of non-terminal signature such as not only <A> but <B> & <C> is converted to 
 data type in Haskell.
 
@@ -47,7 +47,9 @@ type Bs = BS.Bytestring
 
 Note seemingly terminal signature is defined by "data" with constructor as long as they are going to be matched with a literal.
 
-2. They must be converted from literal where you need to set parser function.
+#### function generation
+
+They must be converted from literal where you need to set parser function.
 
 ```
 
