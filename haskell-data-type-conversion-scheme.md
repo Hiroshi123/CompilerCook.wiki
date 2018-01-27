@@ -109,21 +109,13 @@ enum class D
    D';
 };
 
-(And'
-  # left
-  ( Literal "data" )
-  # right
-  ( And' (Literal "=") ( Data-Constructor' "D'" ) )
-)
-
 template<typename T>
 class A 
 { 
    B* ptrB;
    T v1; 
-   C* ptrC;
-}
-
+   D* ptrD;
+};
 
 
 ```
