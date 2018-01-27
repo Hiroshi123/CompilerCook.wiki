@@ -89,7 +89,12 @@ this is going to be converted to
 
 ```
 
-After having this, what we want to do is let them template object in c++ & java.
+After having this, parser which are generated will let one of expression which can be recognised an AST for haskell algebraic data type where you replace any type-constructors for AST to generated data type.
+
+After having parser, semantic analysis will be introduced. 
+For instance, it will check type parameter correspondence, type constructor existance on left side of assignment, and non-duplication of data-constructor . 
+
+what we want to do is let them template object over here in c++.
 
 ```
 
