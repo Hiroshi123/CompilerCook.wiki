@@ -91,7 +91,8 @@ this is going to be converted to
 
 After having this, what we want to do is let them template object in c++ & java.
 
-'''
+```
+
 enum class C 
 {
    C1 , C2 ;
@@ -125,5 +126,5 @@ class A
 
 
 
-'''
+```
 
