@@ -1,4 +1,6 @@
 Let's have a "Haskell data type" and have a try to let it c++ , java template class. 
+Of course, it is not straightforward conversion as I describe as my below explanation. 
+But, it is interesting as a work to find hypothetical corresponding.
 
 
 Extended BNF expression for Haskell data type is 
@@ -48,14 +50,15 @@ this is going to be converted to
 
 ```
 
-## data A a = A' B C
+## data A a = A' a B C 
 
 (And' 
    # left
   ( And' ( Literal "data" ) ( Term' (Type-parameter "a")) )  
    # right
-  ( And' ( (Literal "=") (Term' (Data-Constructor) ) (Term (Type-Constructor "B")) (Term (Type-Constructor "C"))) 
-)   
+  ( And' ( (Literal "=") (Term' (Data-Constructor) ) 
+        ( Term' (Type-parameter "a")) ( (Term (Type-Constructor "B")) (Term (Type-Constructor "C"))) ) 
+)
 
 ## data B = B' C 
 
@@ -85,3 +88,42 @@ this is going to be converted to
 )
 
 ```
+
+After having this, what we want to do is let them template object in c++ & java.
+
+'''
+enum class C 
+{
+   C1 , C2 ;
+};
+
+class B 
+{
+  C* ptrC;
+  f1(C* ptrC){return self};
+};
+
+enum class D
+{
+   D';
+};
+
+(And'
+  # left
+  ( Literal "data" )
+  # right
+  ( And' (Literal "=") ( Data-Constructor' "D'" ) )
+)
+
+template<typename T>
+class A 
+{ 
+   B* ptrB;
+   T v1; 
+   C* ptrC;
+}
+
+
+
+'''
+
