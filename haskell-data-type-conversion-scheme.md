@@ -9,14 +9,61 @@ Extended BNF expression for Haskell data type is
 
 <Left> ::= <Type-Constructor> <Type-parameter>
 
-<Type-Constructor> ::= [A-Z] (a-z)*
-
-<Type-Parameter>   ::= (a-z)+
-
 <Right> ::= <Assign> <Data-Constructor> ( <Type-Parameter> | <Type-Constructor> )*
 
 <Assign> ::= "="
 
+<Type-Constructor> ::= [A-Z] (a-z)*
+
+<Type-Parameter>   ::= (a-z)+
+
 ```
 
+We have 3 terminal signatures which are <Type-Constructor> & <Type-Parameter> & <Assign> .
 
+Given a BNF abstract representation, 
+
+following inputs which is the case that has no right side.
+
+```
+data A a
+```
+
+are converted to 
+
+```
+( And' ( Literal "data" ) ( Term' (Type-parameter)) )
+```
+
+Let us take a look at more. 
+
+```
+data A a = A' B C
+data B = B' C 
+data C = C1 | C2 
+data D = D'
+```
+
+this is going to be converted to 
+
+```
+
+## data A a = A' B C
+
+(And' 
+   # left
+  ( And' ( Literal "data" ) ( Term' (Type-parameter "a")) )  
+   # right
+  ( And' ( (Literal "=") (Term' (Data-Constructor) ) (Term (Type-Constructor "B")) (Term (Type-Constructor "C"))) 
+)   
+
+## data B = B' C 
+
+(And' )
+  ( Literal "data" )  # left
+  ( Data-Constructor' B )
+  ( And' (Literal "=") (OR' C1 C2) )
+  (  )
+
+## data C = C' Char
+```
