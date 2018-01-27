@@ -19,7 +19,7 @@ Extended BNF expression for Haskell data type is
 
 ```
 
-We have 3 terminal signatures which are <Type-Constructor> & <Type-Parameter> & <Assign> .
+We have 3 terminal signatures which are "Type-Constructor" & "Type-Parameter" & "Assign" .
 
 Given a BNF abstract representation, 
 
@@ -59,11 +59,29 @@ this is going to be converted to
 
 ## data B = B' C 
 
-(And' )
-  ( Literal "data" )  # left
-  ( Data-Constructor' B )
-  ( And' (Literal "=") (OR' C1 C2) )
-  (  )
+(And' 
+  # left
+  ( Literal "data" )  
+  # right
+  ( And' ( (Literal "=") ( Data-Constructor' "B'" ) ) (Term (Type-Constructor "C"))  )
+)
 
-## data C = C' Char
+## data C = C1 | C2 
+
+(And' 
+  # left
+  ( Literal "data" )  
+  # right
+  ( And' ( (Literal "=") ( Data-Constructor' "C'" ) ) (OR' C1 C2)  )
+)
+
+## data D = D' 
+
+(And'
+  # left
+  ( Literal "data" )
+  # right
+  ( And' (Literal "=") ( Data-Constructor' "D'" ) )
+)
+
 ```
