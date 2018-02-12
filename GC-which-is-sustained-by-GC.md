@@ -49,11 +49,12 @@ So far,
 
 Let us suppose you have an expression ```char a = 'a';``` which needs to be stored on a memory & your memory can hold as many as 32 bits. do you construct a very deep tree stretching one of its branch and store a data on the edge of it? which sounds not a good idea when you have sparse data on an initial stage of your heap memory construction. To prevent this absurd construction, you can just omit the path to the edge, in this case 32-1 = 31bit is going to be assumed to be between and edge node which holds data and the path which corresponds address.
 
-When you are going
+Note that address is still lengthened as 32 bits but the last nth 0 is going to be omitted, in this case 31bit.
+If you add another data, a node is going to be inserted and it means allocation. 
+Conversely, branch removal means deallocation. 
 
-if you know address, 
+When you deallocate some parts of memory, a branch of the tree is pruned & you do not need to have a chain between each memory like a free-list as next insertion will automatically detect there is no elements under this node which allows you to allocate some part of it. 
 
-How can you find free-memory with it?
-
-Two more characters will be added. 
+How can you mark reference which no longer needs to be saved? 
+1st, it is when 
 
